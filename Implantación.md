@@ -1,24 +1,22 @@
 ### Contenido:
-1 [Configuración de la BD local](conf-bd-local)
-2 [Crear la conexión con la BD](create-conn-db)
+1. [Configuración de la BD local](#configuracion-de-la-bd-local)
+2. [Crear la conexión con la BD](#crear-conexion-con-la-bd)
+3. [Creando entidades](#creando-entidades)
 
-[[Configuración de la BD local|conf-bd-local]]
-----------------------------------------------
+## Configuración de la BD local
 
 ```
 $ mysql -u root -p < src/sql/create.localdb.sql
 ```
 
-[[Crear conexión con la BD|create-conn-bd]]
--------------------------------------------
+## Crear conexión con la BD
 
 Desde la terminal de gvNIX introducimos la orden siguiente:
 ```
 jpa setup --provider HIBERNATE --database MYSQL --databaseName tempojobs --userName tempojobs --password tempojobs --hostName localhost
 ```
 
-Creando entidades
------------------
+## Creando entidades
 
 Creamos la entidad Usuario con las siguientes instrucciones:
 ```
