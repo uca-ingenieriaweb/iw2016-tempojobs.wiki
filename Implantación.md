@@ -4,6 +4,7 @@
 3. [Creando entidades](#creando-entidades)
 4. [Generando capa web](#generando-capa-web)
 5. [Pruebas con Selenium](#pruebas-con-selenium)
+6. [Despliegue en Tomcat](#despliegue-en-tomcat)
 
 
 ## Configuración de la BD local
@@ -44,4 +45,11 @@ web mvc all --package ~.web
 
 ```
 selenium test --controller ~.web.UsuarioController
+```
+
+## Despliegue en Tomcat
+
+Desde el directorio de trabajo del proyecto introducimos:
+```
+mvn clean compile tomcat7:run
 ```
