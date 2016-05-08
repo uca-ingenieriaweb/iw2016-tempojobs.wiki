@@ -1,6 +1,6 @@
 ### Contenido:
-1. [Configuración de la BD local](#configuracion-de-la-bd-local)
-2. [Crear la conexión con la BD](#crear-conexion-con-la-bd)
+1. [Configuración de la BD local](#configuración-de-la-bd-local)
+2. [Crear la conexión con la BD](#crear-conexión-con-la-bd)
 3. [Creando entidades](#creando-entidades)
 
 ## Configuración de la BD local
