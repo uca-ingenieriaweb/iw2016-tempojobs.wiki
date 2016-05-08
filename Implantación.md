@@ -2,6 +2,9 @@
 1. [Configuración de la BD local](#configuración-de-la-bd-local)
 2. [Crear la conexión con la BD](#crear-conexión-con-la-bd)
 3. [Creando entidades](#creando-entidades)
+4. [Generando capa web](#generando-capa-web)
+5. [Pruebas con Selenium](#pruebas-con-selenium)
+
 
 ## Configuración de la BD local
 
@@ -28,4 +31,17 @@ field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128
 field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128
 field string --fieldName sTelefono --notNull --sizeMin 9
 field number --fieldName iTipo --notNull --type java.lang.Integer
+```
+
+## Generando capa web
+
+```
+web mvc setup
+web mvc all --package ~.web
+```
+
+## Pruebas con Selenium
+
+```
+selenium test --controller ~.web.UsuarioController
 ```
