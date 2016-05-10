@@ -28,14 +28,41 @@ entity jpa --class ~.domain.Usuario
 entity jpa --class ~.domain.Empresa
 entity jpa --class ~.domain.Empleado
 entity jpa --class ~.domain.Demandante
+```
+
+A continuación creamos los tipos enumerados:
+```
+enum type --class ~.reference.ETipo
+enum constant --name Empresa
+enum constant --name Empleado
+enum constant --name Demandante
+```
+
+Por último creamos los campos correspondientes a las entidades:
+```
 field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Usuario
 field string --fieldName sApellidos --notNull --sizeMin 3 --sizeMax 64
 field date --fieldName fFechaNac --type java.util.Date --notNull
 field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128
 field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128
-field string --fieldName sTelefono --notNull --sizeMin 9
-field number --fieldName iTipo --notNull --type java.lang.Integer
-field string --fieldName sNombre --sizeMin 3 --sizemax 32 --class ~.domain.Empresa
+field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16
+field enum --fieldName eTipo --type ~.reference.ETipo --notNull
+
+field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa
+field string --fieldName sCIF --notNull --sizeMin 9 --sizeMax 16
+field string --fieldName sActividadProfesional --notNull --sizeMin 3 --sizeMax 64
+field number --fieldName iEmpleados --notNull --type java.lang.Integer
+
+field date --fieldName fInicio --type java.util.Date --notNull --class ~.domain.Empleado
+field date --fieldName fFinal --type java.util.Date --notNull
+field string --fieldName sPuesto --notNull --sizeMin 3 --sizeMax 32
+
+field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Demandante
+field string --fieldName sApellidos --sizeMin 3 --sizeMax 64 --notNull
+field date --fieldName fFechaNac --type java.util.Date --notNull
+field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128
+field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128
+field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16
 ```
 
 ## Generando capa web
@@ -49,6 +76,9 @@ web mvc all --package ~.web
 
 ```
 selenium test --controller ~.web.UsuarioController
+selenium test --controller ~.web.EmpresaController
+selenium test --controller ~.web.EmpleadoController
+selenium test --controller ~.web.DemandanteController
 ```
 
 ## Despliegue en Tomcat
