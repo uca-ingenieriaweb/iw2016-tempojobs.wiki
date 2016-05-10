@@ -24,10 +24,10 @@ jpa setup --provider HIBERNATE --database MYSQL --databaseName tempojobs --userN
 
 Creamos la entidad Usuario y las entidades relacionadas 1 a 1 con Usuario, que son Empresa, Empleado y Demandante, con las siguientes instrucciones:
 ```
-entity jpa --class ~.domain.Usuario
-entity jpa --class ~.domain.Empresa
-entity jpa --class ~.domain.Empleado
-entity jpa --class ~.domain.Demandante
+entity jpa --class ~.domain.Usuario --testAutomatically
+entity jpa --class ~.domain.Empresa --testAutomatically
+entity jpa --class ~.domain.Empleado --testAutomatically
+entity jpa --class ~.domain.Demandante --testAutomatically
 ```
 
 A continuación creamos los tipos enumerados:
@@ -40,29 +40,36 @@ enum constant --name Demandante
 
 Por último creamos los campos correspondientes a las entidades:
 ```
-field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Usuario
-field string --fieldName sApellidos --notNull --sizeMin 3 --sizeMax 64
-field date --fieldName fFechaNac --type java.util.Date --notNull
-field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128
-field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128
-field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16
-field enum --fieldName eTipo --type ~.reference.ETipo --notNull
+field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Usuario --comment "Nombre"
+field string --fieldName sApellidos --notNull --sizeMin 3 --sizeMax 64 --comment "Apellidos"
+field date --fieldName fFechaNac --type java.util.Date --notNull --comment "Fecha de Nacimiento"
+field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --comment "Dirección"
+field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128 --comment "Email"
+field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16 --comment "Teléfono"
+field enum --fieldName eTipo --type ~.reference.ETipo --notNull --comment "Tipo de Usuario"
 
-field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa
-field string --fieldName sCIF --notNull --sizeMin 9 --sizeMax 16
-field string --fieldName sActividadProfesional --notNull --sizeMin 3 --sizeMax 64
-field number --fieldName iEmpleados --notNull --type java.lang.Integer
+field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa --comment "Nombre"
+field string --fieldName sCIF --notNull --sizeMin 9 --sizeMax 16 --comment "CIF"
+field string --fieldName sActividadProfesional --notNull --sizeMin 3 --sizeMax 64 --comment "Actividad Profesional"
+field number --fieldName iEmpleados --notNull --type java.lang.Integer --comment "Número de Empleados"
 
-field date --fieldName fInicio --type java.util.Date --notNull --class ~.domain.Empleado
-field date --fieldName fFinal --type java.util.Date --notNull
-field string --fieldName sPuesto --notNull --sizeMin 3 --sizeMax 32
+field date --fieldName fInicio --type java.util.Date --notNull --class ~.domain.Empleado --comment "Fecha comienzo"
+field date --fieldName fFinal --type java.util.Date --notNull --comment "Fecha finalización"
+field string --fieldName sPuesto --notNull --sizeMin 3 --sizeMax 32 --comment "Puesto"
 
-field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Demandante
-field string --fieldName sApellidos --sizeMin 3 --sizeMax 64 --notNull
-field date --fieldName fFechaNac --type java.util.Date --notNull
-field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128
-field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128
-field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16
+field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Demandante --comment "Nombre"
+field string --fieldName sApellidos --sizeMin 3 --sizeMax 64 --notNull --comment "Apellidos"
+field date --fieldName fFechaNac --type java.util.Date --notNull --comment "Fecha de Nacimiento"
+field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --comment "Dirección"
+field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128 --comment "Email"
+field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16 --comment "Teléfono"
+
+field reference --fieldName UsuarioEmpresa --type ~.domain.Empresa --class ~.domain.Usuario
+field reference --fieldName UsuarioEmpleado --type ~.domain.Empleado
+field reference --fieldName UsuarioDemandante --type ~.domain.Demandante
+field reference --fieldName UsuarioEmpresa --type ~.domain.Empresa --class ~.domain.Empresa
+field reference --fieldName UsuarioEmpleado --type ~.domain.Empleado --class ~.domain.Empleado
+field reference --fieldName UsuarioDemandante --type ~.domain.Demandante --class ~.domain.Demandante
 ```
 
 ## Generando capa web
