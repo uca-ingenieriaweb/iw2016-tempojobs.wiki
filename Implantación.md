@@ -22,9 +22,12 @@ jpa setup --provider HIBERNATE --database MYSQL --databaseName tempojobs --userN
 
 ## Creando entidades
 
-Creamos la entidad Usuario con las siguientes instrucciones:
+Creamos la entidad Usuario y las entidades relacionadas 1 a 1 con Usuario, que son Empresa, Empleado y Demandante, con las siguientes instrucciones:
 ```
 entity jpa --class ~.domain.Usuario
+entity jpa --class ~.domain.Empresa
+entity jpa --class ~.domain.Empleado
+entity jpa --class ~.domain.Demandante
 field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Usuario
 field string --fieldName sApellidos --notNull --sizeMin 3 --sizeMax 64
 field date --fieldName fFechaNac --type java.util.Date --notNull
@@ -32,6 +35,7 @@ field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128
 field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128
 field string --fieldName sTelefono --notNull --sizeMin 9
 field number --fieldName iTipo --notNull --type java.lang.Integer
+field string --fieldName sNombre --sizeMin 3 --sizemax 32 --class ~.domain.Empresa
 ```
 
 ## Generando capa web
