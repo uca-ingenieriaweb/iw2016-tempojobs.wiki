@@ -64,12 +64,9 @@ field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --commen
 field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128 --comment "Email"
 field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16 --comment "Teléfono"
 
-field reference --fieldName UsuarioEmpresa --type ~.domain.Empresa --class ~.domain.Usuario --cardinality ONE_TO_ONE
-field reference --fieldName UsuarioEmpleado --type ~.domain.Empleado --cardinality ONE_TO_ONE
-field reference --fieldName UsuarioDemandante --type ~.domain.Demandante --cardinality ONE_TO_ONE
-field reference --fieldName UsuarioEmpresa --type ~.domain.Empresa --class ~.domain.Empresa --cardinality ONE_TO_ONE
-field reference --fieldName UsuarioEmpleado --type ~.domain.Empleado --class ~.domain.Empleado --cardinality ONE_TO_ONE
-field reference --fieldName UsuarioDemandante --type ~.domain.Demandante --class ~.domain.Demandante --cardinality ONE_TO_ONE
+field reference --fieldName UsuarioEmpresa --type ~.domain.Empresa --class ~.domain.Usuario
+field reference --fieldName UsuarioEmpleado --type ~.domain.Empleado
+field reference --fieldName UsuarioDemandante --type ~.domain.Demandante
 ```
 
 ## Generando capa web
@@ -77,6 +74,7 @@ field reference --fieldName UsuarioDemandante --type ~.domain.Demandante --class
 ```
 web mvc setup
 web mvc all --package ~.web
+web mvc language --code es
 ```
 
 ## Pruebas con Selenium
