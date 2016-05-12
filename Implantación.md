@@ -24,31 +24,23 @@ jpa setup --provider HIBERNATE --database MYSQL --databaseName tempojobs --userN
 
 Creamos la entidad Usuario y las entidades relacionadas 1 a 1 con Usuario, que son Empresa, Empleado y Demandante, con las siguientes instrucciones:
 ```
-entity jpa --class ~.domain.Usuario --testAutomatically
-entity jpa --class ~.domain.Empresa --testAutomatically
-entity jpa --class ~.domain.Empleado --testAutomatically
-entity jpa --class ~.domain.Demandante --testAutomatically
-```
-
-A continuación creamos los tipos enumerados:
-```
-enum type --class ~.reference.ETipo
-enum constant --name Empresa
-enum constant --name Empleado
-enum constant --name Demandante
+entity jpa --class ~.domain.AbstractUsuario --abstract
+entity jpa --class ~.domain.Empresa --testAutomatically --extends ~.domain.AbstractUsuario
+entity jpa --class ~.domain.Empleado --testAutomatically --extends ~.domain.AbstractUsuario
+entity jpa --class ~.domain.Demandante --testAutomatically --extends ~.domain.AbstractUsuario
 ```
 
 Por último creamos los campos correspondientes a las entidades:
 ```
-field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Usuario --comment "Nombre"
+field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.AbstractUsuario --comment "Nombre"
 field string --fieldName sApellidos --notNull --sizeMin 3 --sizeMax 64 --comment "Apellidos"
 field date --fieldName fFechaNac --type java.util.Date --notNull --comment "Fecha de Nacimiento"
 field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --comment "Dirección"
 field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128 --comment "Email"
 field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16 --comment "Teléfono"
-field enum --fieldName eTipo --type ~.reference.ETipo --notNull --comment "Tipo de Usuario"
+field string --fieldName sPassword --notNull --sizeMin 8 --sizeMax 128
 
-field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa --comment "Nombre"
+field string --fieldName sTitulo --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa --comment "Título"
 field string --fieldName sCIF --notNull --sizeMin 9 --sizeMax 16 --comment "CIF"
 field string --fieldName sActividadProfesional --notNull --sizeMin 3 --sizeMax 64 --comment "Actividad Profesional"
 field number --fieldName iEmpleados --notNull --type java.lang.Integer --comment "Número de Empleados"
@@ -56,17 +48,6 @@ field number --fieldName iEmpleados --notNull --type java.lang.Integer --comment
 field date --fieldName fInicio --type java.util.Date --notNull --class ~.domain.Empleado --comment "Fecha comienzo"
 field date --fieldName fFinal --type java.util.Date --notNull --comment "Fecha finalización"
 field string --fieldName sPuesto --notNull --sizeMin 3 --sizeMax 32 --comment "Puesto"
-
-field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.Demandante --comment "Nombre"
-field string --fieldName sApellidos --sizeMin 3 --sizeMax 64 --notNull --comment "Apellidos"
-field date --fieldName fFechaNac --type java.util.Date --notNull --comment "Fecha de Nacimiento"
-field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --comment "Dirección"
-field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128 --comment "Email"
-field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16 --comment "Teléfono"
-
-field reference --fieldName UsuarioEmpresa --type ~.domain.Empresa --class ~.domain.Usuario
-field reference --fieldName UsuarioEmpleado --type ~.domain.Empleado
-field reference --fieldName UsuarioDemandante --type ~.domain.Demandante
 ```
 
 ## Generando capa web
@@ -80,7 +61,6 @@ web mvc language --code es
 ## Pruebas con Selenium
 
 ```
-selenium test --controller ~.web.UsuarioController
 selenium test --controller ~.web.EmpresaController
 selenium test --controller ~.web.EmpleadoController
 selenium test --controller ~.web.DemandanteController
