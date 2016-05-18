@@ -28,25 +28,40 @@ entity jpa --class ~.domain.AbstractUsuario --abstract
 entity jpa --class ~.domain.Empresa --testAutomatically --extends ~.domain.AbstractUsuario
 entity jpa --class ~.domain.Empleado --testAutomatically --extends ~.domain.AbstractUsuario
 entity jpa --class ~.domain.Demandante --testAutomatically --extends ~.domain.AbstractUsuario
+entity jpa --class ~.domain.Sede --testAutomatically
+entity jpa --class ~.domain.Oferta --testAutomatically
+entity jpa --class ~.domain.Perfil --testAutomatically
+entity jpa --class ~.domain.Experiencia --testAutomatically
+entity jpa --class ~.domain.Formacion --testAutomatically
+entity jpa --class ~.domain.Inscripcion --testAutomatically
 ```
 
 Por último creamos los campos correspondientes a las entidades:
 ```
-field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.AbstractUsuario --comment "Nombre"
-field string --fieldName sApellidos --notNull --sizeMin 3 --sizeMax 64 --comment "Apellidos"
-field date --fieldName fFechaNac --type java.util.Date --notNull --comment "Fecha de Nacimiento"
-field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --comment "Dirección"
-field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128 --comment "Email"
-field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16 --comment "Teléfono"
+field string --fieldName sNombre --sizeMin 3 --sizeMax 32 --class ~.domain.AbstractUsuario
+field string --fieldName sApellidos --notNull --sizeMin 3 --sizeMax 64
+field date --fieldName fFechaNac --type java.util.Date --notNull
+field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128
+field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128
+field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16
 
-field string --fieldName sTitulo --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa --comment "Título"
-field string --fieldName sCIF --notNull --sizeMin 9 --sizeMax 16 --comment "CIF"
-field string --fieldName sActividadProfesional --notNull --sizeMin 3 --sizeMax 64 --comment "Actividad Profesional"
-field number --fieldName iEmpleados --notNull --type java.lang.Integer --comment "Número de Empleados"
+field string --fieldName sTitulo --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa
+field string --fieldName sCIF --notNull --sizeMin 9 --sizeMax 16
+field string --fieldName sActividadProfesional --notNull --sizeMin 3 --sizeMax 64
+field number --fieldName iEmpleados --notNull --type java.lang.Integer
 
-field date --fieldName fInicio --type java.util.Date --notNull --class ~.domain.Empleado --comment "Fecha comienzo"
-field date --fieldName fFinal --type java.util.Date --notNull --comment "Fecha finalización"
-field string --fieldName sPuesto --notNull --sizeMin 3 --sizeMax 32 --comment "Puesto"
+field date --fieldName fInicio --type java.util.Date --notNull --class ~.domain.Empleado
+field date --fieldName fFinal --type java.util.Date --notNull
+field string --fieldName sPuesto --notNull --sizeMin 3 --sizeMax 32
+
+field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --class ~.domain.Sede
+field string --fieldName sLocalidad --notNull --sizeMin 3 --sizeMax 64
+field string --fieldName sProvincia --notNull --sizeMin 3 --sizeMax 32
+field string --fieldName sPais --notNull --sizeMin 3 --sizeMax 32
+field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16
+
+field string --fieldName sTipoContrato --notNull --sizeMin 3 --sizeMax 32 --class ~.domain.Oferta
+field number --fieldName dSueldoBruto --type java.lang.Double --notNull
 ```
 
 ## Generando capa web
@@ -66,9 +81,14 @@ selenium test --controller ~.web.EmpleadoController
 selenium test --controller ~.web.DemandanteController
 ```
 
+Para ejecutar las pruebas utilizamos la siguiente orden:
+```
+mvn selenium:selenese
+```
+
 ## Despliegue en Tomcat
 
-Desde el directorio de trabajo del proyecto introducimos:
+Para desplegar el proyecto, desde el directorio de trabajo del mismo, introducimos:
 ```
 mvn clean compile tomcat7:run
 ```
