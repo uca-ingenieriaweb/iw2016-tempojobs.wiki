@@ -38,7 +38,6 @@ field date --fieldName fFechaNac --type java.util.Date --notNull --comment "Fech
 field string --fieldName sDireccion --notNull --sizeMin 3 --sizeMax 128 --comment "Dirección"
 field string --fieldName sEmail --notNull --sizeMin 6 --sizeMax 128 --comment "Email"
 field string --fieldName sTelefono --notNull --sizeMin 9 --sizeMax 16 --comment "Teléfono"
-field string --fieldName sPassword --notNull --sizeMin 8 --sizeMax 128
 
 field string --fieldName sTitulo --sizeMin 3 --sizeMax 32 --class ~.domain.Empresa --comment "Título"
 field string --fieldName sCIF --notNull --sizeMin 9 --sizeMax 16 --comment "CIF"
@@ -55,6 +54,7 @@ field string --fieldName sPuesto --notNull --sizeMin 3 --sizeMax 32 --comment "P
 ```
 web mvc setup
 web mvc all --package ~.web
+web mvc scaffold --class ~.web.DemandanteController --backingType ~.domain.Demandante
 web mvc language --code es
 ```
 
