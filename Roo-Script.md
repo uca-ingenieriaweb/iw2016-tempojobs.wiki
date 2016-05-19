@@ -1,3 +1,5 @@
+Script de Roo para gvNIX para implantación rápida de la aplicación, con la instrucción `script --file tempojobs.roo`.
+
 ```
 // Roo Script para implantación rápida
 
